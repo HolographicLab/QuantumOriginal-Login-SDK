@@ -181,6 +181,38 @@ class QoAuthClientTest {
     }
 
     @Test
+    fun `validateTicket supports orin clientId`() {
+        val mockResponse = """
+            {
+                "success": true,
+                "user": "Glowingstone",
+                "uid": 1294915648,
+                "token": "orin-token-64",
+                "clientId": "orin",
+                "accountType": "qo",
+                "attributes": {
+                    "score": 10,
+                    "frozen": false
+                }
+            }
+        """.trimIndent()
+        val mockTransport = HttpTransport { _, _, body ->
+            assertTrue(body.contains("\"clientId\":\"orin\""))
+            HttpTransportResponse(200, mockResponse)
+        }
+        val client = QoAuthClient(
+            config = QoAuthConfig(
+                defaultServiceUrl = "https://orin.qoriginal.vip/",
+                clientId = "orin",
+            ),
+            transport = mockTransport,
+        )
+        val user = client.validateTicket("ST-orin")
+        assertEquals("orin", user.clientId)
+        assertEquals("orin-token-64", user.token)
+    }
+
+    @Test
     fun `refresh rejects missing sessions and incomplete account data`() {
         val client = QoAuthClient(
             storage = MemoryTokenStorage(),

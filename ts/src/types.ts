@@ -35,7 +35,7 @@ export interface QoAuthConfig {
 }
 
 /** Supported QAPI3 login source identifiers. */
-export type LoginClientId = 'game' | 'qcommunity' | 'qmod';
+export type LoginClientId = 'game' | 'qcommunity' | 'qmod' | 'orin';
 
 /** Authenticated QuantumOriginal user returned after successful ticket validation. */
 export interface QoAuthUser {

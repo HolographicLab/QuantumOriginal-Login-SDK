@@ -33,7 +33,7 @@ data class QoAuthUser(
     val uid: Long?,
     val token: String,
     val accountType: String,
-    val score: Int,
+    val score: Int = 0,
     val frozen: Boolean,
     val clientId: String = "game",
 )

@@ -15,7 +15,7 @@ The login portal uses the `qoriginal.vip` domain. The API remains on `api.qorigi
 - Build a CAS login URL with a service callback URL.
 - Validate a one-time service ticket and retrieve the authenticated user and API token.
 - Refresh a saved API session with QAPI3 and renew its seven-day validity.
-- Tag issued tokens with a client identifier (`game`, `qcommunity`, or `qmod`).
+- Tag issued tokens with a client identifier (`game`, `qcommunity`, `qmod`, or `orin`).
 - Attach the stored token to TypeScript API requests or build authenticated request headers in Kotlin.
 - Use the TypeScript SDK in browsers or Node.js, and the Kotlin SDK on the JVM.
 
@@ -146,7 +146,7 @@ The default Kotlin token storage is in-memory. Provide your own `TokenStorage` i
 ## Service tickets and errors
 
 - A service ticket is one-time and bound to the requested `service` callback URL. Use the same callback URL when creating the login URL and validating the ticket.
-- `clientId` identifies the token's login source. It defaults to `game` for compatibility; set it to `qcommunity` or `qmod` for those clients.
+- `clientId` identifies the token's login source. It defaults to `game` for compatibility; set it to `qcommunity`, `qmod`, or `orin` for those clients.
 - TypeScript exposes `TicketInvalidError`, `AccountFrozenError`, and the base `QoAuthError`. Kotlin exposes corresponding exception types.
 - Handle ticket-validation failures in the application and avoid logging tickets or access tokens.
 

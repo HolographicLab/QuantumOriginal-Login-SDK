@@ -185,6 +185,37 @@ describe('QoAuthClient Token & Validation Flow', () => {
     assert.equal(await client.getToken(), 'refreshed-token');
   });
 
+  it('supports orin clientId during ticket validation', async () => {
+    const mockFetch: typeof fetch = async (_input, init) => {
+      const body = JSON.parse(String(init?.body)) as Record<string, string>;
+      assert.equal(body.clientId, 'orin');
+      assert.equal(body.service, 'https://orin.qoriginal.vip/auth/callback');
+      return new Response(
+        JSON.stringify({
+          success: true,
+          user: 'Glowingstone',
+          uid: 1294915648,
+          token: 'orin-token',
+          clientId: 'orin',
+          accountType: 'qo',
+          attributes: { score: 10, frozen: false },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    };
+
+    const client = new QoAuthClient({
+      clientId: 'orin',
+      serviceUrl: 'https://orin.qoriginal.vip/auth/callback',
+      storage: new MemoryTokenStorage(),
+      fetch: mockFetch,
+    });
+
+    const user = await client.validateTicket('ST-orin-ticket');
+    assert.equal(user.clientId, 'orin');
+    assert.equal(user.token, 'orin-token');
+  });
+
   it('authenticatedFetch attaches Authorization header', async () => {
     const storage = new MemoryTokenStorage();
     storage.setItem('token', 'my-auth-token');
